@@ -40,12 +40,12 @@ interface InteractiveAreaChartProps {
 
 const chartConfig = {
   incoming: {
-    label: "Incoming Revenue",
-    color: "#10b981", 
+    label: "Money in",
+    color: "#34d399",
   },
   outgoing: {
-    label: "Outgoing Expenses",
-    color: "#FF7A3C", 
+    label: "Money out",
+    color: "#f87171",
   },
 } satisfies ChartConfig;
 
@@ -123,19 +123,19 @@ export default function InteractiveAreaChart({ transactions = [] }: InteractiveA
   }, [aggregatedData, timeRange]);
 
   return (
-    <Card className="bg-card border-border shadow-xs rounded-2xl overflow-hidden pt-0">
-      <CardHeader className="flex items-center gap-2 space-y-0 border-b border-border py-5 px-6 sm:flex-row">
+    <Card className="bg-card border-border shadow-none rounded-xl overflow-hidden pt-0">
+      <CardHeader className="flex items-center gap-2 space-y-0 border-b border-border py-4 px-5 sm:flex-row">
         <div className="grid flex-1 gap-1">
-          <CardTitle className="text-base font-bold tracking-tight text-foreground">
-            Cash Flow Trends — Area Analytics
+          <CardTitle className="text-sm font-semibold tracking-tight text-foreground">
+            Cash flow
           </CardTitle>
           <CardDescription className="text-xs text-muted-foreground">
-            Showing dynamic incoming revenue vs. outgoing expenses over time
+            Money in and money out, by day
           </CardDescription>
         </div>
         <Select value={timeRange} onValueChange={setTimeRange}>
           <SelectTrigger
-            className="w-[160px] rounded-xl bg-card border-border text-xs cursor-pointer hidden sm:flex"
+            className="w-[150px] h-8 rounded-lg bg-card border-border text-xs cursor-pointer hidden sm:flex"
             aria-label="Select a time range"
           >
             <SelectValue placeholder="Last 30 days" />
@@ -172,28 +172,28 @@ export default function InteractiveAreaChart({ transactions = [] }: InteractiveA
                   <stop
                     offset="5%"
                     stopColor="var(--color-incoming)"
-                    stopOpacity={0.7}
+                    stopOpacity={0.25}
                   />
                   <stop
                     offset="95%"
                     stopColor="var(--color-incoming)"
-                    stopOpacity={0.05}
+                    stopOpacity={0}
                   />
                 </linearGradient>
                 <linearGradient id="fillOutgoing" x1="0" y1="0" x2="0" y2="1">
                   <stop
                     offset="5%"
                     stopColor="var(--color-outgoing)"
-                    stopOpacity={0.7}
+                    stopOpacity={0.25}
                   />
                   <stop
                     offset="95%"
                     stopColor="var(--color-outgoing)"
-                    stopOpacity={0.05}
+                    stopOpacity={0}
                   />
                 </linearGradient>
               </defs>
-              <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.15} />
+              <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.1} />
               <XAxis
                 dataKey="date"
                 tickLine={false}
@@ -233,19 +233,17 @@ export default function InteractiveAreaChart({ transactions = [] }: InteractiveA
               />
               <Area
                 dataKey="outgoing"
-                type="natural"
+                type="monotone"
                 fill="url(#fillOutgoing)"
                 stroke="var(--color-outgoing)"
-                strokeWidth={2}
-                stackId="a"
+                strokeWidth={1.75}
               />
               <Area
                 dataKey="incoming"
-                type="natural"
+                type="monotone"
                 fill="url(#fillIncoming)"
                 stroke="var(--color-incoming)"
-                strokeWidth={2}
-                stackId="a"
+                strokeWidth={1.75}
               />
               <ChartLegend content={<ChartLegendContent />} />
             </AreaChart>

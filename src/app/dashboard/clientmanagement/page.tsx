@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Plus, Users, Phone, MapPin, Building2, Calendar, RefreshCw, AlertCircle } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 
 export default function ClientsPage() {
   const [page, setPage] = useState(1);
@@ -21,10 +22,10 @@ export default function ClientsPage() {
   const currentPage = data?.currentPage || 1;
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
+    <Reveal className="p-6 space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border pb-5">
         <div>
-          <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-foreground">Client Management</h1>
+          <h1 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">Client Management</h1>
           <p className="text-sm text-muted-foreground mt-1">
             Manage your active client accounts, retainers, and contracts for ApexLedger.
           </p>
@@ -32,7 +33,7 @@ export default function ClientsPage() {
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2 cursor-pointer shadow-sm"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           Add New Client
@@ -44,7 +45,7 @@ export default function ClientsPage() {
       {isLoading && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="bg-card border border-border rounded-xl p-5 space-y-4 shadow-sm">
+            <div key={i} className="bg-card border border-border rounded-xl p-5 space-y-4">
               <div className="flex justify-between items-start">
                 <Skeleton className="h-6 w-3/4 rounded-md" />
                 <Skeleton className="h-5 w-16 rounded-full" />
@@ -98,7 +99,7 @@ export default function ClientsPage() {
           </div>
           <Button
             onClick={() => setIsAddModalOpen(true)}
-            className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2 cursor-pointer mt-2"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 cursor-pointer mt-2"
           >
             <Plus className="w-4 h-4" />
             Add Your First Client
@@ -113,11 +114,11 @@ export default function ClientsPage() {
               <Link
                 key={client._id}
                 href={`/dashboard/clientmanagement/${client._id}`}
-                className="bg-card border border-border rounded-xl p-5 flex flex-col justify-between shadow-sm hover:border-accent/50 hover:shadow-md transition-all cursor-pointer group"
+                className="bg-card border border-border rounded-xl p-5 flex flex-col justify-between hover:border-foreground/25 hover:shadow-md transition-all cursor-pointer group"
               >
                 <div>
                   <div className="flex justify-between items-start gap-2 mb-2">
-                    <h3 className="font-bold text-lg text-foreground tracking-tight line-clamp-1 group-hover:text-accent transition-colors">
+                    <h3 className="font-bold text-lg text-foreground tracking-tight line-clamp-1 group-hover:text-foreground transition-colors">
                       {client.companyName}
                     </h3>
                     <span
@@ -160,7 +161,7 @@ export default function ClientsPage() {
                   </div>
 
                   {client.type === "retainer" && client.monthlyContractAmount && (
-                    <div className="font-semibold text-accent">
+                    <div className="font-semibold text-foreground">
                       PKR {client.monthlyContractAmount.toLocaleString()} / mo
                     </div>
                   )}
@@ -176,6 +177,6 @@ export default function ClientsPage() {
           />
         </div>
       )}
-    </div>
+    </Reveal>
   );
 }

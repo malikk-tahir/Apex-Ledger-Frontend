@@ -33,7 +33,7 @@ export default function ConfirmDeleteDialog({
 }: ConfirmDeleteDialogProps) {
   return (
     <AlertDialog open={isOpen} onOpenChange={onClose}>
-      <AlertDialogContent className="w-[92vw] max-w-md bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl">
+      <AlertDialogContent className="w-[92vw] max-w-md bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl">
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight">
             {title}

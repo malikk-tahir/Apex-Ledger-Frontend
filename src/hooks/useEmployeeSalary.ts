@@ -51,6 +51,7 @@ export const usePaySalary = () => {
     onSuccess: (data) => {
       toast.success(data?.message || "Salary marked as paid successfully!");
       queryClient.invalidateQueries({ queryKey: ["employee-salaries"] });
+      queryClient.invalidateQueries({ queryKey: ["salaries-due"] });
     },
     onError: (error: any) => {
       toast.error(error?.response?.data?.message || "Failed to pay salary");
@@ -72,9 +73,23 @@ export const useUndoSalaryPayment = () => {
     onSuccess: (data) => {
       toast.success(data?.message || "Salary payment undone!");
       queryClient.invalidateQueries({ queryKey: ["employee-salaries"] });
+      queryClient.invalidateQueries({ queryKey: ["salaries-due"] });
     },
     onError: (error: any) => {
       toast.error(error?.response?.data?.message || "Failed to undo salary payment");
+    },
+  });
+};
+
+// ==========================================
+// SALARIES DUE (overdue or due within 7 days)
+// ==========================================
+export const useSalariesDue = () => {
+  return useQuery({
+    queryKey: ["salaries-due"],
+    queryFn: async () => {
+      const response = await api.get("/salaries/due");
+      return response.data; // { success, totalDue, data: [{ _id, employeeId, name, amount, dueDate, status }] }
     },
   });
 };

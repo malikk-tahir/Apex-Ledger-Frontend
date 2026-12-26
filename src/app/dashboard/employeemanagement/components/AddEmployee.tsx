@@ -57,11 +57,11 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl max-h-[90vh] overflow-y-auto">
         
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
-            <UserPlus className="w-5 h-5 text-accent" /> Add New Employee
+            <UserPlus className="w-5 h-5 text-muted-foreground" /> Add New Employee
           </AlertDialogTitle>
           <AlertDialogDescription className="text-xs sm:text-sm text-muted-foreground">
             Enter the employee details, salary, and billing cycle start day.
@@ -77,7 +77,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
               name="name"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Full Name
                   </FormLabel>
                   <FormControl>
@@ -99,7 +99,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
                 name="contact"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Contact Number
                     </FormLabel>
                     <FormControl>
@@ -119,7 +119,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
                 name="designation"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Designation
                     </FormLabel>
                     <FormControl>
@@ -142,7 +142,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
                 name="baseSalary"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Base Salary (PKR)
                     </FormLabel>
                     <FormControl>
@@ -163,7 +163,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
                 name="startDay"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Start Day (1-28)
                     </FormLabel>
                     <FormControl>
@@ -189,7 +189,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between p-3 rounded-xl border border-border bg-background">
                   <div className="space-y-0.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Active Status
                     </FormLabel>
                     <p className="text-xs text-muted-foreground">Is this employee currently active?</p>
@@ -219,7 +219,7 @@ export default function AddEmployee({ open, onOpenChange }: AddEmployeeProps) {
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
               >
                 {isPending ? "Creating..." : "Create Employee"}
               </Button>

@@ -43,8 +43,8 @@ export default function ClientOneTimePayment({
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <Skeleton className="h-28 w-full rounded-2xl" />
-        <Skeleton className="h-64 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-xl" />
+        <Skeleton className="h-64 w-full rounded-xl" />
       </div>
     );
   }
@@ -79,10 +79,10 @@ export default function ClientOneTimePayment({
   return (
     <div className="space-y-6">
       {/* 1. Summary Card */}
-      <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div className="min-w-0 flex-1">
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
               <Wallet className="w-3.5 h-3.5 shrink-0" /> Project Payment Overview
             </span>
             <h2 className="text-xl font-bold text-foreground tracking-tight mt-0.5 truncate">
@@ -96,7 +96,7 @@ export default function ClientOneTimePayment({
 
         <div className="pt-4 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
           <div className="flex justify-between sm:flex-col sm:justify-start gap-1">
-            <span className="text-muted-foreground uppercase font-medium text-xs">
+            <span className="text-muted-foreground font-medium text-xs">
               Client Amount Collected
             </span>
             <span className="font-bold text-emerald-500 text-lg">
@@ -105,7 +105,7 @@ export default function ClientOneTimePayment({
           </div>
 
           <div className="flex justify-between sm:flex-col sm:justify-start sm:items-end gap-1">
-            <span className="text-muted-foreground uppercase font-medium text-xs">
+            <span className="text-muted-foreground font-medium text-xs">
               Extra Expenses (Influencer / Fuel)
             </span>
             <span className="font-bold text-amber-500 text-lg">
@@ -116,7 +116,7 @@ export default function ClientOneTimePayment({
       </div>
 
       {/* 2. Payments Table Container */}
-      <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
           <h3 className="font-bold text-lg text-foreground tracking-tight">Logged Transactions</h3>
           <span className="text-xs text-muted-foreground">One-time / Milestone invoicing</span>
@@ -136,7 +136,7 @@ export default function ClientOneTimePayment({
             <div className="w-full overflow-x-auto rounded-xl border border-border">
               <table className="w-full text-left border-collapse min-w-[750px]">
                 <thead>
-                  <tr className="bg-secondary/50 border-b border-border text-xs text-muted-foreground uppercase font-medium">
+                  <tr className="bg-secondary/50 border-b border-border text-xs text-muted-foreground font-medium">
                     <th className="py-3 px-4">Category</th>
                     <th className="py-3 px-4">Amount</th>
                     <th className="py-3 px-4">Method</th>
@@ -167,7 +167,7 @@ export default function ClientOneTimePayment({
                           PKR {payment.amountPaid?.toLocaleString()}
                         </td>
                         <td className="py-3.5 px-4 whitespace-nowrap">
-                          <span className="text-xs px-2.5 py-1 rounded uppercase font-semibold bg-secondary text-secondary-foreground">
+                          <span className="text-xs px-2.5 py-1 rounded font-medium bg-secondary text-secondary-foreground">
                             {payment.paymentType?.replace("_", " ")}
                           </span>
                         </td>

@@ -18,6 +18,7 @@ import {
 import UpdateEmployee from "./components/UpdateEmployee";
 import EmployeeSalaries from "./components/EmployeeSalaries";
 import Link from "next/link";
+import Reveal from "@/components/Reveal";
 // import EmployeeSalariesSection from "../components/EmployeeSalariesSection";
 
 interface PageProps {
@@ -45,8 +46,8 @@ export default function SingleEmployeePage({ params }: PageProps) {
     return (
       <div className="p-4 sm:p-6 space-y-6 max-w-5xl mx-auto">
         <Skeleton className="h-8 w-32 rounded-lg" />
-        <Skeleton className="h-40 w-full rounded-2xl" />
-        <Skeleton className="h-64 w-full rounded-2xl" />
+        <Skeleton className="h-40 w-full rounded-xl" />
+        <Skeleton className="h-64 w-full rounded-xl" />
       </div>
     );
   }
@@ -67,7 +68,7 @@ export default function SingleEmployeePage({ params }: PageProps) {
   }
 
   return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-5xl mx-auto">
+    <Reveal className="p-4 sm:p-6 space-y-6 max-w-5xl mx-auto">
       
       <div>
         <Button asChild variant="ghost" className="text-muted-foreground hover:text-foreground p-0 hover:bg-transparent justify-start">
@@ -78,19 +79,19 @@ export default function SingleEmployeePage({ params }: PageProps) {
         </Button>
       </div>
 
-      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-6">
+      <div className="bg-card border border-border rounded-xl p-5 sm:p-6 space-y-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border pb-5">
           
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-accent/15 border border-accent/20 flex items-center justify-center text-accent font-bold text-xl shrink-0">
+            <div className="w-12 h-12 rounded-xl bg-secondary border border-border flex items-center justify-center text-accent font-bold text-xl shrink-0">
               {employee.name?.charAt(0)?.toUpperCase()}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight">
                   {employee.name}
                 </h1>
-                <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold uppercase ${
+                <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                   employee.isActive 
                     ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20" 
                     : "bg-destructive/10 text-destructive border border-destructive/20"
@@ -127,21 +128,21 @@ export default function SingleEmployeePage({ params }: PageProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
           <div className="space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
               <Phone className="w-3.5 h-3.5" /> Contact Number
             </span>
             <p className="text-sm font-semibold text-foreground">{employee.contact}</p>
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
               <Briefcase className="w-3.5 h-3.5" /> Designation
             </span>
             <p className="text-sm font-semibold text-foreground">{employee.designation}</p>
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
               <Wallet className="w-3.5 h-3.5 text-emerald-500" /> Base Salary
             </span>
             <p className="text-sm font-bold text-emerald-500">
@@ -150,7 +151,7 @@ export default function SingleEmployeePage({ params }: PageProps) {
           </div>
 
           <div className="space-y-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1">
               <Calendar className="w-3.5 h-3.5" /> Billing Cycle Start
             </span>
             <p className="text-sm font-semibold text-foreground">Day {employee.startDay} of month</p>
@@ -166,6 +167,6 @@ export default function SingleEmployeePage({ params }: PageProps) {
         onOpenChange={setIsUpdateModalOpen}
       />
 
-    </div>
+    </Reveal>
   );
 }

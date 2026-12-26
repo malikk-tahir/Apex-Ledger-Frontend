@@ -27,7 +27,7 @@ export default function ImagePreviewDialog({
 }: ImagePreviewDialogProps) {
   return (
     <AlertDialog open={Boolean(imageUrl)} onOpenChange={onClose}>
-      <AlertDialogContent className="w-[92vw] max-w-lg sm:max-w-xl bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl">
+      <AlertDialogContent className="w-[92vw] max-w-lg sm:max-w-xl bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl">
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight">
             {title}
@@ -54,7 +54,7 @@ export default function ImagePreviewDialog({
         <AlertDialogFooter className="pt-2 sm:pt-4">
           <AlertDialogAction
             onClick={onClose}
-            className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer w-full sm:w-auto h-10 sm:h-9 text-sm font-semibold"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto h-10 sm:h-9 text-sm font-semibold"
           >
             Close
           </AlertDialogAction>

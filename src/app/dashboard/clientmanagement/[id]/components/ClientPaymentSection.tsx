@@ -45,7 +45,7 @@ export default function ClientPaymentSection({
 
   if (!isRetainer) {
     return (
-      <div className="bg-card border border-border rounded-2xl p-6 shadow-sm text-center space-y-2">
+      <div className="bg-card border border-border rounded-xl p-6 text-center space-y-2">
         <p className="text-sm font-medium text-foreground">Monthly Ledger Not Applicable</p>
         <p className="text-xs text-muted-foreground">
           Monthly ledger and retainer tracking are reserved for retainer-based clients.
@@ -57,7 +57,7 @@ export default function ClientPaymentSection({
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <Skeleton className="h-36 w-full rounded-2xl" />
+        <Skeleton className="h-36 w-full rounded-xl" />
         <Skeleton className="h-20 w-full rounded-xl" />
         <Skeleton className="h-20 w-full rounded-xl" />
       </div>
@@ -105,10 +105,10 @@ export default function ClientPaymentSection({
   return (
     <div className="space-y-6">
       {/* 1. Overall Financial Summary Dashboard Card */}
-      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+      <div className="bg-card border border-border rounded-xl p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
               <Wallet className="w-3.5 h-3.5" /> Retainer Financial Overview
             </span>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight mt-0.5">
@@ -128,25 +128,25 @@ export default function ClientPaymentSection({
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 border-t border-border text-sm">
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Monthly Rate</p>
+            <p className="text-xs text-muted-foreground font-medium">Monthly Rate</p>
             <p className="font-bold text-foreground text-base">
               PKR {summary.monthlyContractAmount?.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Total Due</p>
+            <p className="text-xs text-muted-foreground font-medium">Total Due</p>
             <p className="font-bold text-foreground text-base">
               PKR {summary.totalDue?.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Total Paid</p>
+            <p className="text-xs text-muted-foreground font-medium">Total Paid</p>
             <p className="font-bold text-emerald-500 text-base">
               PKR {summary.totalPaid?.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Total Remaining</p>
+            <p className="text-xs text-muted-foreground font-medium">Total Remaining</p>
             <p className="font-bold text-destructive text-base">
               PKR {summary.totalRemaining?.toLocaleString()}
             </p>
@@ -155,7 +155,7 @@ export default function ClientPaymentSection({
       </div>
 
       {/* 2. Monthly Ledger Breakdown */}
-      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+      <div className="bg-card border border-border rounded-xl p-5 sm:p-6 space-y-4">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-lg text-foreground tracking-tight">
             Monthly Payment Breakdown
@@ -191,7 +191,7 @@ export default function ClientPaymentSection({
                   >
                     <div className="flex items-center gap-3">
                       <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-foreground font-bold text-xs shrink-0">
-                        <Calendar className="w-4 h-4 text-accent" />
+                        <Calendar className="w-4 h-4 text-muted-foreground" />
                       </div>
                       <div className="space-y-0.5">
                         <h4 className="font-bold text-foreground text-base tracking-tight">

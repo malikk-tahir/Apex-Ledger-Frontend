@@ -120,7 +120,7 @@ export default function Transactions() {
   };
 
   return (
-    <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-6">
+    <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-6">
       
       {/* Section Header */}
       <div className="border-b border-border pb-4">
@@ -141,7 +141,7 @@ export default function Transactions() {
               name="type"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Transaction Type
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
@@ -150,7 +150,7 @@ export default function Transactions() {
                         <SelectValue placeholder="All types" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-card text-card-foreground border border-border shadow-md rounded-xl">
+                    <SelectContent className="bg-card text-card-foreground border border-border rounded-xl">
                       <SelectItem value="all" className="text-xs sm:text-sm">All Types</SelectItem>
                       <SelectItem value="in" className="text-xs sm:text-sm">Money In (Income)</SelectItem>
                       <SelectItem value="out" className="text-xs sm:text-sm">Money Out (Expense)</SelectItem>
@@ -166,7 +166,7 @@ export default function Transactions() {
               name="startDate"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Start Date
                   </FormLabel>
                   <FormControl>
@@ -189,7 +189,7 @@ export default function Transactions() {
               name="endDate"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     End Date
                   </FormLabel>
                   <FormControl>
@@ -208,7 +208,7 @@ export default function Transactions() {
 
             {/* Action Buttons */}
             <div className="flex items-center gap-2 pt-1 sm:pt-0">
-              <Button type="submit" className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground text-xs font-semibold h-9 cursor-pointer gap-1.5 shadow-xs">
+              <Button type="submit" className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold h-9 cursor-pointer gap-1.5">
                 <Filter className="w-3.5 h-3.5" /> Filter
               </Button>
               <Button type="button" variant="outline" onClick={handleResetFilters} className="text-xs h-9 border-border cursor-pointer px-3">
@@ -244,9 +244,9 @@ export default function Transactions() {
         <div className="space-y-4">
           
           {/* Responsive Table Container with smooth horizontal scroll on mobile */}
-          <div className="w-full overflow-x-auto border border-border rounded-xl shadow-xs">
+          <div className="w-full overflow-x-auto border border-border rounded-xl">
             <table className="w-full text-left border-collapse text-xs sm:text-sm min-w-[650px]">
-              <thead className="bg-secondary/50 border-b border-border text-muted-foreground uppercase text-[10px] font-semibold tracking-wider">
+              <thead className="bg-secondary/50 border-b border-border text-muted-foreground text-xs font-medium">
                 <tr>
                   <th className="p-3 sm:p-4">Purpose / Category</th>
                   <th className="p-3 sm:p-4">Type</th>
@@ -266,7 +266,7 @@ export default function Transactions() {
                         <button
                           type="button"
                           onClick={() => setPreviewImageUrl(tx.receiptScreenshotUrl)}
-                          className="text-accent hover:underline flex items-center gap-1 font-medium bg-transparent border-none p-0 cursor-pointer text-[11px] mt-0.5 whitespace-nowrap"
+                          className="text-foreground underline-offset-2 hover:underline flex items-center gap-1 font-medium bg-transparent border-none p-0 cursor-pointer text-[11px] mt-0.5 whitespace-nowrap"
                         >
                           View Receipt <ExternalLink className="w-3 h-3" />
                         </button>
@@ -276,7 +276,7 @@ export default function Transactions() {
                     </td>
 
                     <td className="p-3 sm:p-4 whitespace-nowrap">
-                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
+                      <span className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-medium ${
                         tx.type === "in"
                           ? "bg-emerald-500/10 text-emerald-500 border border-emerald-500/20"
                           : "bg-rose-500/10 text-rose-500 border border-rose-500/20"
@@ -298,7 +298,7 @@ export default function Transactions() {
                     </td>
 
                     <td className="p-3 sm:p-4 whitespace-nowrap">
-                      <span className={`font-extrabold ${tx.type === "in" ? "text-emerald-500" : "text-foreground"}`}>
+                      <span className={`font-semibold ${tx.type === "in" ? "text-emerald-500" : "text-foreground"}`}>
                         {tx.type === "in" ? "+" : "-"} PKR {tx.amount?.toLocaleString()}
                       </span>
                     </td>

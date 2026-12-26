@@ -5,23 +5,28 @@ import Link from "next/link";
 import { useTransactionSummary, useTransactions } from "@/hooks/useExpenses";
 import { useClients } from "@/hooks/useClient";
 import { useEmployees } from "@/hooks/useEmployees";
+import { useOutstandingClients } from "@/hooks/useClientPayments";
+import { useSalariesDue } from "@/hooks/useEmployeeSalary";
 import { getDefaultDates } from "@/lib/utils";
-import { 
-  Users, 
-  UserCheck, 
-  Receipt, 
-  ArrowUpRight, 
+import {
   ArrowDownLeft,
-  Building2,
-  Plus
+  ArrowUpRight,
+  Wallet,
+  Hourglass,
+  Plus,
+  ChevronRight,
 } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import InteractiveAreaChart from "@/components/InteractiveAreaChart";
+import AnimatedNumber from "@/components/AnimatedNumber";
+import Reveal from "@/components/Reveal";
+
+const card = "rounded-xl border border-border bg-card";
 
 export default function DashboardPage() {
   const defaultDates = getDefaultDates();
-  
+
   const { data: summaryData, isLoading: isSummaryLoading } = useTransactionSummary({
     startDate: defaultDates.startDate,
     endDate: defaultDates.endDate,
@@ -35,6 +40,8 @@ export default function DashboardPage() {
 
   const { data: clientsData, isLoading: isClientsLoading } = useClients(1, "", {});
   const { data: employeesData, isLoading: isEmployeesLoading } = useEmployees({}, true);
+  const { data: owedData, isLoading: isOwedLoading } = useOutstandingClients();
+  const { data: dueData, isLoading: isDueLoading } = useSalariesDue();
 
   const summary = summaryData?.summary || {
     totalIncoming: 0,
@@ -42,130 +49,231 @@ export default function DashboardPage() {
     netBalance: 0,
   };
 
-  const safeNetBalance = Math.max(0, summary.netBalance);
   const totalClients = clientsData?.totalCount || clientsData?.data?.length || 0;
   const totalEmployees = employeesData?.totalCount || employeesData?.data?.length || 0;
   const rawTransactions = transactionsData?.data || [];
+  const owedClients = owedData?.data || [];
+  const dueSalaries = dueData?.data || [];
+  const expenseRatio =
+    summary.totalIncoming > 0
+      ? Math.round((summary.totalOutgoing / summary.totalIncoming) * 100)
+      : 0;
+
+  const kpis = [
+    {
+      label: "Net balance",
+      value: summary.netBalance,
+      icon: Wallet,
+      chip: "bg-secondary text-foreground",
+      valueClass: summary.netBalance < 0 ? "text-red-500" : "text-foreground",
+      loading: isSummaryLoading,
+      note: "Money in minus money out",
+    },
+    {
+      label: "Money in",
+      value: summary.totalIncoming,
+      icon: ArrowDownLeft,
+      chip: "bg-emerald-500/10 text-emerald-500",
+      valueClass: "text-foreground",
+      loading: isSummaryLoading,
+      note: "Client payments and other income",
+    },
+    {
+      label: "Money out",
+      value: summary.totalOutgoing,
+      icon: ArrowUpRight,
+      chip: "bg-red-500/10 text-red-500",
+      valueClass: "text-foreground",
+      loading: isSummaryLoading,
+      note: "Salaries and office expenses",
+    },
+    {
+      label: "Waiting to be paid",
+      value: owedData?.totalOwed || 0,
+      icon: Hourglass,
+      chip: "bg-amber-500/10 text-amber-500",
+      valueClass: "text-foreground",
+      loading: isOwedLoading,
+      note: `${owedClients.length} client${owedClients.length === 1 ? "" : "s"} with a balance`,
+    },
+  ];
 
   return (
-    <div className="space-y-6 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full overflow-x-hidden">
-      
-      {/* Top Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-border/60">
+    <Reveal className="space-y-6 max-w-7xl mx-auto w-full">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
         <div>
-          <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-accent">
-            <Building2 className="w-3.5 h-3.5 shrink-0" /> Apex Marketing — Enterprise Workspace
-          </div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight mt-0.5">
-            Financial & Operations Wallet
-          </h1>
+          <h2 className="text-2xl font-semibold tracking-tight text-foreground">Overview</h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            {new Date(defaultDates.startDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+            {" – "}
+            {new Date(defaultDates.endDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <Button asChild variant="outline" className="h-9 gap-1.5 text-sm border-border cursor-pointer">
+            <Link href="/dashboard/officeexpense">
+              <Plus className="w-4 h-4" /> Add expense
+            </Link>
+          </Button>
+          <Button asChild className="h-9 gap-1.5 text-sm cursor-pointer">
+            <Link href="/dashboard/clientmanagement">
+              <Plus className="w-4 h-4" /> Add client
+            </Link>
+          </Button>
         </div>
       </div>
 
-      {/* Primary Balance Banner Card */}
-      <div className="bg-card border border-border rounded-2xl p-5 sm:p-6 shadow-xs relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 sm:w-80 sm:h-80 bg-gradient-to-bl from-accent/10 via-transparent to-transparent rounded-full blur-3xl pointer-events-none" />
-        
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-          
-          <div className="space-y-3 max-w-full">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground block">
-              Total Liquidity Reserve (Net Balance)
-            </span>
-            
-            {isSummaryLoading ? (
-              <Skeleton className="h-9 w-44 sm:w-56 rounded-lg" />
+      {/* Key figures */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        {kpis.map((kpi) => {
+          const Icon = kpi.icon;
+          return (
+            <div key={kpi.label} className={`${card} p-5`}>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-muted-foreground">{kpi.label}</span>
+                <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${kpi.chip}`}>
+                  <Icon className="w-4 h-4" />
+                </span>
+              </div>
+              <div className="mt-3">
+                {kpi.loading ? (
+                  <Skeleton className="h-8 w-36 rounded-md" />
+                ) : (
+                  <div className={`text-2xl font-semibold tracking-tight tabular-nums ${kpi.valueClass}`}>
+                    <span className="text-sm font-normal text-muted-foreground mr-1.5">PKR</span>
+                    <AnimatedNumber value={kpi.value} />
+                  </div>
+                )}
+              </div>
+              <p className="text-xs text-muted-foreground mt-1.5">{kpi.note}</p>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* At a glance */}
+      <div className={`${card} grid grid-cols-3 divide-x divide-border`}>
+        {[
+          { label: "Clients", value: totalClients, loading: isClientsLoading },
+          { label: "Employees", value: totalEmployees, loading: isEmployeesLoading },
+          { label: "Expense ratio", value: expenseRatio, suffix: "%", loading: isSummaryLoading },
+        ].map((item) => (
+          <div key={item.label} className="px-5 py-4">
+            <p className="text-xs text-muted-foreground">{item.label}</p>
+            {item.loading ? (
+              <Skeleton className="h-6 w-12 rounded-md mt-1" />
             ) : (
-              <div className="text-2xl sm:text-3xl font-black text-foreground tracking-tight break-words">
-                PKR {safeNetBalance.toLocaleString()}
-              </div>
+              <p className="text-xl font-semibold tabular-nums mt-0.5">
+                <AnimatedNumber value={item.value} suffix={item.suffix} />
+              </p>
             )}
+          </div>
+        ))}
+      </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-0.5">
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-emerald-500 bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">
-                <ArrowDownLeft className="w-3.5 h-3.5 shrink-0" /> Influx: PKR {summary.totalIncoming?.toLocaleString()}
-              </div>
-              <div className="flex items-center gap-1 text-[11px] font-semibold text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20">
-                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" /> Outflow: PKR {summary.totalOutgoing?.toLocaleString()}
-              </div>
+      {/* Needs attention */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className={card}>
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+            <h3 className="text-sm font-semibold">Who owes me</h3>
+            {!isOwedLoading && (
+              <span className="text-sm font-semibold tabular-nums text-red-500">
+                PKR {(owedData?.totalOwed || 0).toLocaleString("en-US")}
+              </span>
+            )}
+          </div>
+          {isOwedLoading ? (
+            <div className="p-5">
+              <Skeleton className="h-16 w-full rounded-lg" />
             </div>
-          </div>
+          ) : owedClients.length === 0 ? (
+            <p className="px-5 py-8 text-sm text-muted-foreground text-center">Everyone is paid up.</p>
+          ) : (
+            <div className="divide-y divide-border">
+              {owedClients.map((c: { clientId: string; companyName: string; unpaidMonths: number; totalOwed: number }) => (
+                <Link
+                  key={c.clientId}
+                  href={`/dashboard/clientmanagement/${c.clientId}`}
+                  className="group flex items-center gap-3 px-5 py-3 hover:bg-secondary/50 transition-colors"
+                >
+                  <span className="w-9 h-9 rounded-full bg-secondary border border-border flex items-center justify-center text-xs font-semibold shrink-0">
+                    {c.companyName.charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium truncate">{c.companyName}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {c.unpaidMonths} unpaid month{c.unpaidMonths > 1 ? "s" : ""}
+                    </p>
+                  </div>
+                  <span className="text-sm font-semibold tabular-nums">
+                    PKR {c.totalOwed.toLocaleString("en-US")}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
 
-          <div className="flex flex-row items-center gap-3 w-full lg:w-auto shrink-0 pt-1 lg:pt-0">
-            <Button asChild className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-xs sm:text-sm font-semibold cursor-pointer shadow-xs h-9 sm:h-10 px-4 w-full sm:w-auto justify-center">
-              <Link href="/clients/new">
-                <Plus className="w-4 h-4 shrink-0" /> Add Client
-              </Link>
-            </Button>
-            <Button asChild className="border-border bg-accent hover:bg-accent-foreground gap-2 text-xs sm:text-sm font-semibold cursor-pointer shadow-xs h-9 sm:h-10 px-4 w-full sm:w-auto justify-center">
-              <Link href="/expenses/new">
-                <Plus className="w-4 h-4 shrink-0" /> Add Expense
-              </Link>
-            </Button>
+        <div className={card}>
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border">
+            <h3 className="text-sm font-semibold">Salaries due</h3>
+            {!isDueLoading && (
+              <span className="text-sm font-semibold tabular-nums text-red-500">
+                PKR {(dueData?.totalDue || 0).toLocaleString("en-US")}
+              </span>
+            )}
           </div>
-
+          {isDueLoading ? (
+            <div className="p-5">
+              <Skeleton className="h-16 w-full rounded-lg" />
+            </div>
+          ) : dueSalaries.length === 0 ? (
+            <p className="px-5 py-8 text-sm text-muted-foreground text-center">No salaries due.</p>
+          ) : (
+            <div className="divide-y divide-border">
+              {dueSalaries.map((s: { _id: string; employeeId: string; name: string; amount: number; dueDate: string; status: string }) => (
+                <Link
+                  key={s._id}
+                  href={`/dashboard/employeemanagement/${s.employeeId}`}
+                  className="group flex items-center gap-3 px-5 py-3 hover:bg-secondary/50 transition-colors"
+                >
+                  <span className="w-9 h-9 rounded-full bg-secondary border border-border flex items-center justify-center text-xs font-semibold shrink-0">
+                    {s.name.charAt(0).toUpperCase()}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-sm font-medium truncate">{s.name}</p>
+                    <p className="text-xs text-muted-foreground">
+                      Due {new Date(s.dueDate).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                    </p>
+                  </div>
+                  <span
+                    className={`text-[11px] font-medium px-2 py-0.5 rounded-full ${
+                      s.status === "overdue"
+                        ? "bg-red-500/10 text-red-500"
+                        : "bg-amber-500/10 text-amber-500"
+                    }`}
+                  >
+                    {s.status === "overdue" ? "Overdue" : "Due soon"}
+                  </span>
+                  <span className="text-sm font-semibold tabular-nums">
+                    PKR {s.amount.toLocaleString("en-US")}
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+                </Link>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Metrics Breakdown Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-wider">Active Clients</span>
-            <div className="w-7 h-7 rounded-full bg-accent/10 text-accent flex items-center justify-center shrink-0">
-              <Users className="w-3.5 h-3.5" />
-            </div>
-          </div>
-          {isClientsLoading ? (
-            <Skeleton className="h-7 w-20 rounded-md" />
-          ) : (
-            <div className="text-xl font-black text-foreground">{totalClients}</div>
-          )}
-          <p className="text-[11px] text-muted-foreground">Retainer & project accounts</p>
-        </div>
-
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-1.5">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-wider">Registered Staff</span>
-            <div className="w-7 h-7 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
-              <UserCheck className="w-3.5 h-3.5" />
-            </div>
-          </div>
-          {isEmployeesLoading ? (
-            <Skeleton className="h-7 w-20 rounded-md" />
-          ) : (
-            <div className="text-xl font-black text-foreground">{totalEmployees}</div>
-          )}
-          <p className="text-[11px] text-muted-foreground">Managed through automated payroll</p>
-        </div>
-
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-1.5 sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase text-muted-foreground tracking-wider">Expense Ratio</span>
-            <div className="w-7 h-7 rounded-full bg-secondary text-foreground flex items-center justify-center shrink-0">
-              <Receipt className="w-3.5 h-3.5" />
-            </div>
-          </div>
-          {isSummaryLoading ? (
-            <Skeleton className="h-7 w-20 rounded-md" />
-          ) : (
-            <div className="text-xl font-black text-foreground">
-              {summary.totalIncoming > 0 ? `${Math.round((summary.totalOutgoing / summary.totalIncoming) * 100)}%` : "0%"}
-            </div>
-          )}
-          <p className="text-[11px] text-muted-foreground">Outgoing vs Incoming proportion</p>
-        </div>
-
-      </div>
-
-      {/* Area Chart Section */}
+      {/* Cash flow chart */}
       {isTransactionsLoading ? (
-        <Skeleton className="h-[360px] w-full rounded-2xl" />
+        <Skeleton className="h-[360px] w-full rounded-xl" />
       ) : (
         <InteractiveAreaChart transactions={rawTransactions} />
       )}
-
-    </div>
+    </Reveal>
   );
 }

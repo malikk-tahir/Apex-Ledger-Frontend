@@ -12,6 +12,7 @@ import {
   Calendar, 
   ArrowLeft, 
   Plus, 
+  Pencil, 
   AlertCircle, 
   RefreshCw 
 } from "lucide-react";
@@ -19,6 +20,8 @@ import Link from "next/link";
 import AddPayment from "./components/AddPayment";
 import ClientPaymentSection from "./components/ClientPaymentSection"; 
 import ClientOneTimePayment from "./components/ClientOneTimePayment";
+import UpdateClient from "./components/UpdateClient";
+import Reveal from "@/components/Reveal";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -30,6 +33,7 @@ export default function SingleClientPage({ params }: PageProps) {
 
   const { data: client, isLoading, isError, refetch } = useClientById(clientId);
   const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
 
   if (isLoading) {
     return (
@@ -37,11 +41,11 @@ export default function SingleClientPage({ params }: PageProps) {
         <Skeleton className="h-8 w-40 rounded-md" />
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Skeleton className="h-48 w-full rounded-2xl" />
-            <Skeleton className="h-64 w-full rounded-2xl" />
+            <Skeleton className="h-48 w-full rounded-xl" />
+            <Skeleton className="h-64 w-full rounded-xl" />
           </div>
           <div className="space-y-6">
-            <Skeleton className="h-48 w-full rounded-2xl" />
+            <Skeleton className="h-48 w-full rounded-xl" />
           </div>
         </div>
       </div>
@@ -62,11 +66,11 @@ export default function SingleClientPage({ params }: PageProps) {
         </div>
         <div className="flex flex-col sm:flex-row items-center gap-3 pt-2 w-full sm:w-auto">
           <Button asChild variant="outline" className="border-border text-foreground hover:bg-secondary w-full sm:w-auto">
-            <Link href="/dashboard/clients">
+            <Link href="/dashboard/clientmanagement">
               <ArrowLeft className="w-4 h-4 mr-2" /> Back to Clients
             </Link>
           </Button>
-          <Button onClick={() => refetch()} className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2 w-full sm:w-auto">
+          <Button onClick={() => refetch()} className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 w-full sm:w-auto">
             <RefreshCw className="w-4 h-4" /> Retry
           </Button>
         </div>
@@ -77,7 +81,7 @@ export default function SingleClientPage({ params }: PageProps) {
   const isRetainerClient = client.type === "retainer";
 
   return (
-    <div className="p-4 sm:p-6 space-y-6 max-w-6xl mx-auto">
+    <Reveal className="p-4 sm:p-6 space-y-6 max-w-6xl mx-auto">
       
       <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
         <Button asChild variant="ghost" className="text-muted-foreground hover:text-foreground p-0 hover:bg-transparent justify-start">
@@ -87,25 +91,34 @@ export default function SingleClientPage({ params }: PageProps) {
           </Link>
         </Button>
 
-        <Button
-          onClick={() => setIsPaymentModalOpen(true)}
-          className="bg-accent text-accent-foreground hover:bg-accent/90 gap-2 cursor-pointer shadow-sm w-full sm:w-auto justify-center"
-        >
-          <Plus className="w-4 h-4" /> Add Payment
-        </Button>
+        <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+          <Button
+            onClick={() => setIsEditModalOpen(true)}
+            variant="outline"
+            className="border-border text-foreground hover:bg-secondary gap-2 cursor-pointer w-full sm:w-auto justify-center"
+          >
+            <Pencil className="w-4 h-4" /> Edit Client
+          </Button>
+          <Button
+            onClick={() => setIsPaymentModalOpen(true)}
+            className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 cursor-pointer w-full sm:w-auto justify-center"
+          >
+            <Plus className="w-4 h-4" /> Add Payment
+          </Button>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         
         <div className="lg:col-span-2 space-y-6">
           
-          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-4">
+          <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-4">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
               <div className="min-w-0 flex-1">
-                <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                <span className="text-xs font-medium text-muted-foreground">
                   Company Account
                 </span>
-                <h1 className="text-xl sm:text-3xl font-extrabold text-foreground tracking-tight mt-0.5 break-words">
+                <h1 className="text-xl sm:text-3xl font-semibold text-foreground tracking-tight mt-0.5 break-words">
                   {client.companyName}
                 </h1>
               </div>
@@ -125,7 +138,7 @@ export default function SingleClientPage({ params }: PageProps) {
               <div className="flex items-center gap-3 text-muted-foreground min-w-0">
                 <Users className="w-4 h-4 text-foreground shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-muted-foreground uppercase font-medium">Owner / Rep</p>
+                  <p className="text-xs text-muted-foreground font-medium">Owner / Rep</p>
                   <p className="font-semibold text-foreground truncate">{client.ownerName}</p>
                 </div>
               </div>
@@ -133,7 +146,7 @@ export default function SingleClientPage({ params }: PageProps) {
               <div className="flex items-center gap-3 text-muted-foreground min-w-0">
                 <Building2 className="w-4 h-4 text-foreground shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-muted-foreground uppercase font-medium">Category</p>
+                  <p className="text-xs text-muted-foreground font-medium">Category</p>
                   <p className="font-semibold text-foreground truncate">{client.category}</p>
                 </div>
               </div>
@@ -141,7 +154,7 @@ export default function SingleClientPage({ params }: PageProps) {
               <div className="flex items-center gap-3 text-muted-foreground min-w-0">
                 <Phone className="w-4 h-4 text-foreground shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-muted-foreground uppercase font-medium">Contact</p>
+                  <p className="text-xs text-muted-foreground font-medium">Contact</p>
                   <p className="font-semibold text-foreground truncate">{client.contact}</p>
                 </div>
               </div>
@@ -149,7 +162,7 @@ export default function SingleClientPage({ params }: PageProps) {
               <div className="flex items-center gap-3 text-muted-foreground min-w-0">
                 <MapPin className="w-4 h-4 text-foreground shrink-0" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] text-muted-foreground uppercase font-medium">Address</p>
+                  <p className="text-xs text-muted-foreground font-medium">Address</p>
                   <p className="font-semibold text-foreground truncate">{client.address}</p>
                 </div>
               </div>
@@ -167,7 +180,7 @@ export default function SingleClientPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-6">
-          <div className="bg-card border border-border rounded-2xl p-4 sm:p-6 shadow-sm space-y-5">
+          <div className="bg-card border border-border rounded-xl p-4 sm:p-6 space-y-5">
             <h3 className="font-bold text-lg text-foreground tracking-tight">Contract Overview</h3>
 
             <div className="space-y-4 text-sm">
@@ -183,7 +196,7 @@ export default function SingleClientPage({ params }: PageProps) {
               {isRetainerClient && (
                 <div className="flex justify-between items-center py-2.5 border-b border-border gap-2">
                   <span className="text-muted-foreground shrink-0">Monthly Retainer</span>
-                  <span className="font-bold text-accent text-right truncate">
+                  <span className="font-semibold text-foreground text-right truncate">
                     PKR {client.monthlyContractAmount?.toLocaleString()}
                   </span>
                 </div>
@@ -209,7 +222,8 @@ export default function SingleClientPage({ params }: PageProps) {
 
       </div>
 
+      <UpdateClient client={client} open={isEditModalOpen} onOpenChange={setIsEditModalOpen} />
       <AddPayment clientId={clientId} open={isPaymentModalOpen} onOpenChange={setIsPaymentModalOpen} />
-    </div>
+    </Reveal>
   );
 }

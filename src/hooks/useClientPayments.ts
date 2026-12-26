@@ -87,6 +87,7 @@ export const useAddClientPayment = () => {
       toast.success(data?.message || "Payment recorded successfully!");
       queryClient.invalidateQueries({ queryKey: ["client-payments", variables.clientId] });
       queryClient.invalidateQueries({ queryKey: ["client-monthly-ledger", variables.clientId] });
+      queryClient.invalidateQueries({ queryKey: ["outstanding-clients"] });
       queryClient.invalidateQueries({ queryKey: ["client-month-payments", variables.clientId] });
     },
     onError: (error: any) => {
@@ -114,6 +115,7 @@ export const useUpdateClientPayment = () => {
       toast.success(data?.message || "Payment record updated successfully!");
       queryClient.invalidateQueries({ queryKey: ["client-payments"] });
       queryClient.invalidateQueries({ queryKey: ["client-monthly-ledger"] });
+      queryClient.invalidateQueries({ queryKey: ["outstanding-clients"] });
       queryClient.invalidateQueries({ queryKey: ["client-month-payments"] });
     },
     onError: (error: any) => {
@@ -137,10 +139,24 @@ export const useDeleteClientPayment = () => {
       toast.success(data?.message || "Payment deleted successfully!");
       queryClient.invalidateQueries({ queryKey: ["client-payments"] });
       queryClient.invalidateQueries({ queryKey: ["client-monthly-ledger"] });
+      queryClient.invalidateQueries({ queryKey: ["outstanding-clients"] });
       queryClient.invalidateQueries({ queryKey: ["client-month-payments"] });
     },
     onError: (error: any) => {
       toast.error(error?.response?.data?.message || "Failed to delete payment");
+    },
+  });
+};
+
+// ==========================================
+// OUTSTANDING CLIENTS (who owes money)
+// ==========================================
+export const useOutstandingClients = () => {
+  return useQuery({
+    queryKey: ["outstanding-clients"],
+    queryFn: async () => {
+      const response = await api.get("/clients-outstanding");
+      return response.data; // { success, totalOwed, data: [{ clientId, companyName, unpaidMonths, totalOwed }] }
     },
   });
 };

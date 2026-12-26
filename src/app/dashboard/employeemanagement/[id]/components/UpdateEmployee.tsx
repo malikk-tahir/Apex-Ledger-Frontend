@@ -80,11 +80,11 @@ export default function UpdateEmployee({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl max-h-[90vh] overflow-y-auto">
         
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
-            <Edit3 className="w-5 h-5 text-accent" /> Edit Employee Details
+            <Edit3 className="w-5 h-5 text-muted-foreground" /> Edit Employee Details
           </AlertDialogTitle>
           <AlertDialogDescription className="text-xs sm:text-sm text-muted-foreground">
             Update personal info, salary details, or billing cycle start day.
@@ -100,7 +100,7 @@ export default function UpdateEmployee({
               name="name"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Full Name
                   </FormLabel>
                   <FormControl>
@@ -122,7 +122,7 @@ export default function UpdateEmployee({
                 name="contact"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Contact Number
                     </FormLabel>
                     <FormControl>
@@ -142,7 +142,7 @@ export default function UpdateEmployee({
                 name="designation"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Designation
                     </FormLabel>
                     <FormControl>
@@ -165,7 +165,7 @@ export default function UpdateEmployee({
                 name="baseSalary"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Base Salary (PKR)
                     </FormLabel>
                     <FormControl>
@@ -186,7 +186,7 @@ export default function UpdateEmployee({
                 name="startDay"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Start Day (1-28)
                     </FormLabel>
                     <FormControl>
@@ -212,7 +212,7 @@ export default function UpdateEmployee({
               render={({ field }) => (
                 <FormItem className="flex flex-row items-center justify-between p-3 rounded-xl border border-border bg-background">
                   <div className="space-y-0.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Active Status
                     </FormLabel>
                     <p className="text-xs text-muted-foreground">Is this employee currently active?</p>
@@ -239,7 +239,7 @@ export default function UpdateEmployee({
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
               >
                 {isPending ? "Saving..." : "Save Changes"}
               </Button>

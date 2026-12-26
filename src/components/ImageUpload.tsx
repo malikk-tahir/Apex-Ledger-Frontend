@@ -54,8 +54,8 @@ export default function ImageUpload({
           </div>
         </div>
       ) : (
-        <label className="border-2 border-dashed border-border rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-accent/60 transition-colors bg-card text-center group">
-          <div className="w-10 h-10 rounded-full bg-secondary text-muted-foreground flex items-center justify-center mb-2 group-hover:text-accent transition-colors">
+        <label className="border-2 border-dashed border-border rounded-xl p-6 flex flex-col items-center justify-center cursor-pointer hover:border-foreground/25 transition-colors bg-card text-center group">
+          <div className="w-10 h-10 rounded-full bg-secondary text-muted-foreground flex items-center justify-center mb-2 group-hover:text-foreground transition-colors">
             <Upload className="w-5 h-5" />
           </div>
           <p className="text-xs font-medium text-foreground">

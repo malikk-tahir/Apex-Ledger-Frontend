@@ -66,7 +66,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl max-h-[90vh] overflow-y-auto">
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight">Add New Client</AlertDialogTitle>
           <AlertDialogDescription className="text-xs sm:text-sm text-muted-foreground">
@@ -83,7 +83,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
               name="companyName"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Company Name
                   </FormLabel>
                   <FormControl>
@@ -104,7 +104,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
               name="ownerName"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Owner / Representative Name
                   </FormLabel>
                   <FormControl>
@@ -125,7 +125,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
               name="category"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Business Category
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -154,7 +154,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
                 name="contact"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Contact Number
                     </FormLabel>
                     <FormControl>
@@ -174,7 +174,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
                 name="address"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Address
                     </FormLabel>
                     <FormControl>
@@ -196,7 +196,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
               name="type"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Client Type
                   </FormLabel>
                   <Select onValueChange={field.onChange} defaultValue={field.value}>
@@ -225,7 +225,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
                 name="monthlyContractAmount"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Monthly Contract Amount (PKR)
                     </FormLabel>
                     <FormControl>
@@ -256,7 +256,7 @@ export default function AddClientModal({ open, onOpenChange }: AddClientModalPro
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
               >
                 {isPending ? "Saving..." : "Save Client"}
               </Button>

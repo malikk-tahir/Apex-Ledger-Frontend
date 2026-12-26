@@ -62,7 +62,7 @@ export default function PaySalary({
   const form = useForm<PaySalaryFormValues>({
     resolver: zodResolver(paySalaryFormSchema) as any,
     defaultValues: {
-      amountPaid: baseSalary || salary?.amountPaid || 0,
+      amountPaid: baseSalary - (salary?.amountPaid || 0),
       paymentType: "bank_transfer",
       paymentDate: new Date().toISOString().split("T")[0],
       file: null,
@@ -72,7 +72,7 @@ export default function PaySalary({
   React.useEffect(() => {
     if (salary) {
       form.reset({
-        amountPaid: baseSalary || salary.amountPaid || 0,
+        amountPaid: baseSalary - (salary.amountPaid || 0),
         paymentType: "bank_transfer",
         paymentDate: new Date().toISOString().split("T")[0],
         file: null,
@@ -105,14 +105,17 @@ export default function PaySalary({
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl max-h-[90vh] overflow-y-auto">
         
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
-            <CreditCard className="w-5 h-5 text-accent" /> Process Salary Payment
+            <CreditCard className="w-5 h-5 text-muted-foreground" /> Process Salary Payment
           </AlertDialogTitle>
           <AlertDialogDescription className="text-xs sm:text-sm text-muted-foreground">
             Record payment details and attach a receipt for <span className="font-semibold text-foreground">{salary?.salaryMonth}</span>.
+            {(salary?.amountPaid || 0) > 0 && (
+              <> Already paid PKR {salary?.amountPaid?.toLocaleString()} of {baseSalary.toLocaleString()}.</>
+            )}
           </AlertDialogDescription>
         </AlertDialogHeader>
 
@@ -125,7 +128,7 @@ export default function PaySalary({
                 name="amountPaid"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Amount Paid (PKR)
                     </FormLabel>
                     <FormControl>
@@ -146,7 +149,7 @@ export default function PaySalary({
                 name="paymentDate"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Payment Date
                     </FormLabel>
                     <FormControl>
@@ -169,7 +172,7 @@ export default function PaySalary({
               name="paymentType"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Payment Method
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
@@ -178,7 +181,7 @@ export default function PaySalary({
                         <SelectValue placeholder="Select payment method" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-card text-card-foreground border border-border shadow-md rounded-xl">
+                    <SelectContent className="bg-card text-card-foreground border border-border rounded-xl">
                       {PAYMENT_TYPES.map((type) => (
                         <SelectItem key={type} value={type}>
                           {formatPaymentTypeLabel(type)}
@@ -225,7 +228,7 @@ export default function PaySalary({
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer w-full sm:w-auto h-10 text-xs sm:text-sm font-semibold rounded-xl"
               >
                 {isPending ? "Processing..." : "Confirm Payment"}
               </Button>

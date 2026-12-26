@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import AddExpense from "./components/AddExpense";
 import Transactions from "./components/Transactions";
+import Reveal from "@/components/Reveal";
+import AnimatedNumber from "@/components/AnimatedNumber";
 
 export default function TransactionsPage() {
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
@@ -31,16 +33,16 @@ export default function TransactionsPage() {
     netBalance: 0,
   };
 
-  const safeNetBalance = Math.max(0, summary.netBalance);
+  const netBalance = summary.netBalance;
 
   return (
-    <div className="space-y-4 sm:space-y-6 p-3 sm:p-6 max-w-7xl mx-auto">
+    <Reveal className="space-y-4 sm:space-y-6 p-3 sm:p-6 max-w-7xl mx-auto">
       
       {/* Page Header & Action */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4">
         <div>
-          <h1 className="text-xl sm:text-2xl font-black text-foreground tracking-tight flex items-center gap-2">
-            <Receipt className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-500 shrink-0" /> Office & Financial Ledger
+          <h1 className="text-xl sm:text-2xl font-semibold text-foreground tracking-tight flex items-center gap-2">
+            <Receipt className="w-5 h-5 sm:w-6 sm:h-6 text-muted-foreground shrink-0" /> Office & Financial Ledger
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground">
             Monitor company revenue, office expenses, receipts, and net cash flow.
@@ -49,7 +51,7 @@ export default function TransactionsPage() {
 
         <Button
           onClick={() => setIsAddModalOpen(true)}
-          className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 text-xs sm:text-sm font-semibold cursor-pointer shadow-xs h-9 sm:h-10 px-4 w-full sm:w-auto justify-center"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 gap-2 text-xs sm:text-sm font-semibold cursor-pointer h-9 sm:h-10 px-4 w-full sm:w-auto justify-center"
         >
           <Plus className="w-4 h-4" /> Add Transaction
         </Button>
@@ -59,54 +61,54 @@ export default function TransactionsPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
         
         {/* Total Incoming Card */}
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-2">
+        <div className="bg-card border border-border rounded-xl p-4 sm:p-5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground tracking-wider">Total Incoming</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-500/10 text-emerald-500 flex items-center justify-center shrink-0">
+            <span className="text-xs font-medium text-muted-foreground">Total Incoming</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary text-foreground flex items-center justify-center shrink-0">
               <TrendingUp className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           {isSummaryLoading ? (
             <Skeleton className="h-7 sm:h-8 w-28 sm:w-32 rounded-lg" />
           ) : (
-            <div className="text-xl sm:text-2xl font-extrabold text-emerald-500 truncate">
-              PKR {summary.totalIncoming?.toLocaleString()}
+            <div className="text-xl sm:text-2xl font-semibold text-foreground truncate tabular-nums">
+              PKR <AnimatedNumber value={summary.totalIncoming || 0} />
             </div>
           )}
           <p className="text-[10px] sm:text-[11px] text-muted-foreground">Total revenue and money in recorded</p>
         </div>
 
         {/* Total Outgoing Card */}
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-2">
+        <div className="bg-card border border-border rounded-xl p-4 sm:p-5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground tracking-wider">Total Outgoing</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-rose-500/10 text-rose-500 flex items-center justify-center shrink-0">
+            <span className="text-xs font-medium text-muted-foreground">Total Outgoing</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary text-foreground flex items-center justify-center shrink-0">
               <TrendingDown className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           {isSummaryLoading ? (
             <Skeleton className="h-7 sm:h-8 w-28 sm:w-32 rounded-lg" />
           ) : (
-            <div className="text-xl sm:text-2xl font-extrabold text-foreground truncate">
-              PKR {summary.totalOutgoing?.toLocaleString()}
+            <div className="text-xl sm:text-2xl font-semibold text-foreground truncate tabular-nums">
+              PKR <AnimatedNumber value={summary.totalOutgoing || 0} />
             </div>
           )}
           <p className="text-[10px] sm:text-[11px] text-muted-foreground">Total operational expenses and money out</p>
         </div>
 
         {/* Net Balance Card */}
-        <div className="bg-card border border-border rounded-2xl p-4 sm:p-5 shadow-xs space-y-2">
+        <div className="bg-card border border-border rounded-xl p-4 sm:p-5 space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground tracking-wider">Net Balance</span>
-            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-accent/10 text-accent flex items-center justify-center shrink-0">
+            <span className="text-xs font-medium text-muted-foreground">Net Balance</span>
+            <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-secondary text-foreground flex items-center justify-center shrink-0">
               <Wallet className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </div>
           </div>
           {isSummaryLoading ? (
             <Skeleton className="h-7 sm:h-8 w-28 sm:w-32 rounded-lg" />
           ) : (
-            <div className="text-xl sm:text-2xl font-extrabold text-foreground truncate">
-              PKR {safeNetBalance.toLocaleString()}
+            <div className={`text-xl sm:text-2xl font-semibold truncate tabular-nums ${netBalance < 0 ? "text-red-500" : "text-foreground"}`}>
+              PKR <AnimatedNumber value={netBalance} />
             </div>
           )}
           <p className="text-[10px] sm:text-[11px] text-muted-foreground">Available balance summary</p>
@@ -123,6 +125,6 @@ export default function TransactionsPage() {
         onOpenChange={setIsAddModalOpen}
       />
 
-    </div>
+    </Reveal>
   );
 }

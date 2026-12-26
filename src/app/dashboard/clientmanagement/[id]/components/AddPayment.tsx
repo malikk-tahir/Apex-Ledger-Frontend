@@ -120,7 +120,7 @@ export default function AddPayment({
               name="category"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Payment Category
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
@@ -148,7 +148,7 @@ export default function AddPayment({
               name="amountPaid"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Amount Paid (PKR)
                   </FormLabel>
                   <FormControl>
@@ -170,7 +170,7 @@ export default function AddPayment({
               name="monthYear"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Billing Month (YYYY-MM)
                   </FormLabel>
                   <FormControl>
@@ -192,7 +192,7 @@ export default function AddPayment({
               name="paymentType"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Payment Method
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
@@ -220,7 +220,7 @@ export default function AddPayment({
               name="paymentDate"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Payment Date
                   </FormLabel>
                   <FormControl>
@@ -244,7 +244,7 @@ export default function AddPayment({
               name="note"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Note (Optional)
                   </FormLabel>
                   <FormControl>
@@ -292,7 +292,7 @@ export default function AddPayment({
               <Button
                 type="submit"
                 disabled={isPending}
-                className="bg-accent text-accent-foreground hover:bg-accent/90 cursor-pointer h-10 text-xs sm:text-sm rounded-xl"
+                className="bg-primary text-primary-foreground hover:bg-primary/90 cursor-pointer h-10 text-xs sm:text-sm rounded-xl"
               >
                 {isPending ? "Recording Payment..." : "Save Payment"}
               </Button>

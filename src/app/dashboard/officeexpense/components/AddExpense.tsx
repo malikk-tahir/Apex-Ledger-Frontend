@@ -89,7 +89,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>
-      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-2xl max-h-[90vh] overflow-y-auto">
+      <AlertDialogContent className="w-[92vw] max-w-lg bg-card border border-border text-foreground p-4 sm:p-6 rounded-xl max-h-[90vh] overflow-y-auto">
         
         <AlertDialogHeader className="space-y-1 text-left">
           <AlertDialogTitle className="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2">
@@ -112,7 +112,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                 name="type"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Type
                     </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
@@ -121,7 +121,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                           <SelectValue placeholder="Select type" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-card text-card-foreground border border-border shadow-md rounded-xl">
+                      <SelectContent className="bg-card text-card-foreground border border-border rounded-xl">
                         {TRANSACTION_TYPES.map((t) => (
                           <SelectItem key={t} value={t} className="text-xs sm:text-sm">
                             {t === "in" ? "Money In (Income)" : "Money Out (Expense)"}
@@ -140,7 +140,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                 name="paymentType"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Payment Method
                     </FormLabel>
                     <Select onValueChange={field.onChange} value={field.value}>
@@ -149,7 +149,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                           <SelectValue placeholder="Select method" />
                         </SelectTrigger>
                       </FormControl>
-                      <SelectContent className="bg-card text-card-foreground border border-border shadow-md rounded-xl">
+                      <SelectContent className="bg-card text-card-foreground border border-border rounded-xl">
                         {TRANSACTION_PAYMENT_TYPES.map((pt) => (
                           <SelectItem key={pt} value={pt} className="text-xs sm:text-sm">
                             {formatLabel(pt)}
@@ -170,7 +170,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
               name="purpose"
               render={({ field }) => (
                 <FormItem className="space-y-1.5">
-                  <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                  <FormLabel className="text-xs font-medium text-muted-foreground">
                     Purpose / Category
                   </FormLabel>
                   <Select onValueChange={field.onChange} value={field.value}>
@@ -179,7 +179,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                         <SelectValue placeholder="Select purpose" />
                       </SelectTrigger>
                     </FormControl>
-                    <SelectContent className="bg-card text-card-foreground border border-border shadow-md max-h-60 rounded-xl">
+                    <SelectContent className="bg-card text-card-foreground border border-border max-h-60 rounded-xl">
                       {EXPENSE_PURPOSES.map((purpose) => (
                         <SelectItem key={purpose} value={purpose} className="text-xs sm:text-sm">
                           {purpose}
@@ -200,7 +200,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                 name="amount"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Amount (PKR)
                     </FormLabel>
                     <FormControl>
@@ -221,7 +221,7 @@ export default function AddExpense({ open, onOpenChange }: AddExpenseProps) {
                 name="transactionDate"
                 render={({ field }) => (
                   <FormItem className="space-y-1.5">
-                    <FormLabel className="text-[11px] sm:text-xs font-semibold uppercase text-muted-foreground">
+                    <FormLabel className="text-xs font-medium text-muted-foreground">
                       Transaction Date
                     </FormLabel>
                     <FormControl>

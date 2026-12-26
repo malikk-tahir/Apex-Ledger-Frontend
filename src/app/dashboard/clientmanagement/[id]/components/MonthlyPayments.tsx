@@ -32,8 +32,8 @@ export default function MonthlyPayments({ clientId, monthYear }: MonthlyPayments
   if (isLoading) {
     return (
       <div className="space-y-4">
-        <Skeleton className="h-28 w-full rounded-2xl" />
-        <Skeleton className="h-40 w-full rounded-2xl" />
+        <Skeleton className="h-28 w-full rounded-xl" />
+        <Skeleton className="h-40 w-full rounded-xl" />
       </div>
     );
   }
@@ -83,10 +83,10 @@ export default function MonthlyPayments({ clientId, monthYear }: MonthlyPayments
   return (
     <div className="space-y-6">
       {/* 1. Month Summary Header Card */}
-      <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-4">
+      <div className="bg-card border border-border rounded-xl p-5 space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
+            <span className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
               <Calendar className="w-3.5 h-3.5" /> Billing Period: {month.monthYear}
             </span>
             <h2 className="text-xl font-bold text-foreground tracking-tight mt-0.5">
@@ -98,31 +98,31 @@ export default function MonthlyPayments({ clientId, monthYear }: MonthlyPayments
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-4 border-t border-border text-sm">
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Contract Amount</p>
+            <p className="text-xs text-muted-foreground font-medium">Contract Amount</p>
             <p className="font-bold text-foreground text-base">
               PKR {month.contractAmount?.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Contract Paid</p>
+            <p className="text-xs text-muted-foreground font-medium">Contract Paid</p>
             <p className="font-bold text-emerald-500 text-base">
               PKR {contractPaidAmount.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Extra Expenses</p>
+            <p className="text-xs text-muted-foreground font-medium">Extra Expenses</p>
             <p className="font-bold text-amber-500 text-base">
               PKR {extraExpensesAmount.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Total Logged</p>
+            <p className="text-xs text-muted-foreground font-medium">Total Logged</p>
             <p className="font-bold text-foreground text-base">
               PKR {paidAmount.toLocaleString()}
             </p>
           </div>
           <div>
-            <p className="text-[11px] text-muted-foreground uppercase font-medium">Remaining Balance</p>
+            <p className="text-xs text-muted-foreground font-medium">Remaining Balance</p>
             <p className="font-bold text-destructive text-base">
               PKR {remainingBalance.toLocaleString()}
             </p>
@@ -131,7 +131,7 @@ export default function MonthlyPayments({ clientId, monthYear }: MonthlyPayments
       </div>
 
       {/* 2. Payments List */}
-      <div className="bg-card border border-border rounded-2xl p-5 shadow-sm space-y-4">
+      <div className="bg-card border border-border rounded-xl p-5 space-y-4">
         <div className="flex justify-between items-center">
           <h3 className="font-bold text-lg text-foreground tracking-tight">
             Payments Log ({payments.length})
@@ -173,7 +173,7 @@ export default function MonthlyPayments({ clientId, monthYear }: MonthlyPayments
                       >
                         {payment.category.replace("_", " ")}
                       </span>
-                      <span className="text-xs px-2 py-0.5 rounded uppercase font-semibold bg-secondary text-secondary-foreground">
+                      <span className="text-xs px-2 py-0.5 rounded font-medium bg-secondary text-secondary-foreground">
                         {payment.paymentType?.replace("_", " ")}
                       </span>
                     </div>
